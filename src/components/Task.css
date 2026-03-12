@@ -54,6 +54,8 @@ button.add-button {
   flex-direction: column;
   gap: 12px;
   margin-top: 20px;
+  overflow-y: scroll;
+  max-height: 300px;
 }
 
 .task-item {
@@ -114,6 +116,9 @@ button.add-button {
   color: #666;
   margin-top: 20px;
   font-style: italic;
+  /* limit height and allow vertical scrolling when many items exist */
+  max-height: 50vh;
+  overflow-y: auto;
 }
 
 .task-filter-container {
@@ -124,6 +129,7 @@ button.add-button {
 
 .task-filter-container > button {
   padding: 3px 12px;
+  flex-shrink: 0; /* prevent items from compressing when container scrolls */
   border: 1px solid #ccc;
   background: white;
   cursor: pointer;
